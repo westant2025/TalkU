@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}创建角色 · TalkU{% endblock %}
+{% block content %}
+<div class="init-wrap">
+  <div class="init-card">
+    <h2>🌱 设定你的人生起点</h2>
+    <p class="init-sub">这些基础属性将影响你的人生走向</p>
+    <form method="post">
+      <div class="form-group">
+        <label>角色姓名</label>
+        <input type="text" name="name" placeholder="留空则使用账号名" value="{{ session.username }}">
+      </div>
+
+      <div class="form-group">
+        <label>家庭背景</label>
+        <div class="radio-group">
+          {% for val, label in [('书香门第','📚 书香门第'),('商贾之家','💰 商贾之家'),('普通农家','🌾 普通农家'),('军人世家','🎖️ 军人世家')] %}
+          <label class="radio-item">
+            <input type="radio" name="background" value="{{ val }}" {% if loop.first %}checked{% endif %}>
+            <span>{{ label }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>性格倾向</label>
+        <div class="radio-group">
+          {% for val, label in [('坚韧','🪨 坚韧'),('开朗','☀️ 开朗'),('内敛','🌙 内敛'),('平和','🍃 平和')] %}
+          <label class="radio-item">
+            <input type="radio" name="personality" value="{{ val }}" {% if loop.first %}checked{% endif %}>
+            <span>{{ label }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>天赋领域</label>
+        <div class="radio-group">
+          {% for val, label in [('文学','✍️ 文学'),('理工','🔬 理工'),('商业','📈 商业'),('艺术','🎨 艺术'),('均衡','⚖️ 均衡')] %}
+          <label class="radio-item">
+            <input type="radio" name="talent" value="{{ val }}" {% if loop.first %}checked{% endif %}>
+            <span>{{ label }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary btn-full">开始我的人生 →</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

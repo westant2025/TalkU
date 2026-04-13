@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}TalkU · 人生之树{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+{% if session.user_id %}
+<nav class="topnav">
+  <span class="logo">🌳 TalkU</span>
+  <div class="nav-links">
+    <a href="{{ url_for('game.hub') }}">主页</a>
+    <a href="{{ url_for('game.play') }}">继续旅途</a>
+    <a href="{{ url_for('game.trajectory') }}">我的轨迹</a>
+    {% if session.role == 'admin' %}
+    <a href="{{ url_for('admin.dashboard') }}" class="admin-link">管理后台</a>
+    {% endif %}
+    <a href="{{ url_for('auth.logout') }}" class="logout">退出</a>
+  </div>
+</nav>
+{% endif %}
+
+<div class="flash-area">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="flash flash-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+</div>
+
+{% block content %}{% endblock %}
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

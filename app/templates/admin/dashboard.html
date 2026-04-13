@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% block title %}仪表盘 · TalkU Admin{% endblock %}
+{% block content %}
+<h1 class="page-title">📊 仪表盘</h1>
+<div class="stat-cards">
+  <div class="stat-card">
+    <div class="stat-num">{{ stats.users }}</div>
+    <div class="stat-label">注册用户</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">{{ stats.nodes }}</div>
+    <div class="stat-label">节点总数</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">{{ stats.plays }}</div>
+    <div class="stat-label">活跃玩家</div>
+  </div>
+</div>
+
+<div class="quick-actions">
+  <h3>快速操作</h3>
+  <a href="{{ url_for('admin.new_node') }}" class="btn-primary">+ 新建节点</a>
+  <a href="{{ url_for('admin.users') }}"   class="btn-outline" style="margin-left:10px">管理用户</a>
+</div>
+{% endblock %}

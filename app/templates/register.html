@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}注册 · TalkU{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">🌱</div>
+    <h2>开启你的人生故事</h2>
+    <p class="auth-sub">每一棵大树，都从一颗种子开始</p>
+    <form method="post">
+      <div class="form-group">
+        <label>用户名</label>
+        <input type="text" name="username" placeholder="取一个独特的名字" required autofocus>
+      </div>
+      <div class="form-group">
+        <label>密码</label>
+        <input type="password" name="password" placeholder="请设置密码" required>
+      </div>
+      <div class="form-group">
+        <label>确认密码</label>
+        <input type="password" name="confirm" placeholder="再次输入密码" required>
+      </div>
+      <button type="submit" class="btn-primary btn-full">注 册</button>
+    </form>
+    <div class="auth-footer">
+      已有账号？<a href="{{ url_for('auth.login') }}">立即登录</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

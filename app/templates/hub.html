@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}主页 · TalkU{% endblock %}
+{% block content %}
+<div class="hub-wrap">
+  <div class="hub-hero">
+    <div class="hero-tree">🌳</div>
+    <h1>你好，{{ session.username }}</h1>
+    <p class="hero-sub">人的一生犹如一棵树，面对无数分支，走出独一无二的轨迹</p>
+  </div>
+
+  <div class="hub-cards">
+    {% if char %}
+    <div class="hub-card card-play">
+      <div class="card-icon">⚔️</div>
+      <h3>继续旅途</h3>
+      <p>角色：{{ char.name }} · 当前节点 #{{ char.current_node }}</p>
+      <a href="{{ url_for('game.play') }}" class="btn-primary">继续</a>
+    </div>
+    <div class="hub-card card-trace">
+      <div class="card-icon">🗺️</div>
+      <h3>我的轨迹</h3>
+      <p>查看你走过的人生节点图</p>
+      <a href="{{ url_for('game.trajectory') }}" class="btn-outline">查看</a>
+    </div>
+    <div class="hub-card card-restart">
+      <div class="card-icon">🔄</div>
+      <h3>重新开始</h3>
+      <p>清除当前存档，重新选择人生</p>
+      <form method="post" action="{{ url_for('game.restart') }}"
+            onsubmit="return confirm('确定要重置存档吗？此操作不可撤销。')">
+        <button type="submit" class="btn-danger">重置</button>
+      </form>
+    </div>
+    {% else %}
+    <div class="hub-card card-new">
+      <div class="card-icon">🌱</div>
+      <h3>开启你的故事</h3>
+      <p>你还没有创建角色，来设定你的人生起点吧</p>
+      <a href="{{ url_for('game.init_character') }}" class="btn-primary">创建角色</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

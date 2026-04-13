@@ -1,0 +1,45 @@
+{% extends "admin/base.html" %}
+{% block title %}{% if node %}编辑节点{% else %}新建节点{% endif %} · TalkU Admin{% endblock %}
+{% block content %}
+<h1 class="page-title">{% if node %}✏️ 编辑节点 #{{ node.id }}{% else %}➕ 新建节点{% endif %}</h1>
+<div class="form-card">
+  <form method="post">
+    <div class="form-group">
+      <label>父节点</label>
+      <select name="parent_id">
+        <option value="0">-- 根节点（无父节点）--</option>
+        {% for n in all_nodes %}
+          {% if not node or n.id != node.id %}
+          <option value="{{ n.id }}" {% if node and node.parent_id==n.id %}selected{% endif %}>
+            #{{ n.id }} {{ n.title }}
+          </option>
+          {% endif %}
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>节点标题</label>
+      <input type="text" name="title" value="{{ node.title if node else '' }}" placeholder="如：书香门第" required>
+    </div>
+    <div class="form-group">
+      <label>选项文字 <small>（父节点呈现给玩家的选项按钮文字）</small></label>
+      <input type="text" name="option_text" value="{{ node.option_text if node else '' }}" placeholder="如：选择：书香门第">
+    </div>
+    <div class="form-group">
+      <label>节点内容</label>
+      <textarea name="content" rows="8" placeholder="描述进入此节点后呈现给玩家的场景故事……">{{ node.content if node else '' }}</textarea>
+    </div>
+    <div class="form-group">
+      <label>节点类型</label>
+      <select name="node_type">
+        <option value="story" {% if not node or node.node_type=='story' %}selected{% endif %}>story（过程节点）</option>
+        <option value="end"   {% if node and node.node_type=='end'   %}selected{% endif %}>end（终局节点）</option>
+      </select>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">保存</button>
+      <a href="{{ url_for('admin.nodes') }}" class="btn-outline" style="margin-left:10px">取消</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

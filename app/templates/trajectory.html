@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}我的轨迹 · TalkU{% endblock %}
+{% block extra_head %}
+<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+{% endblock %}
+{% block content %}
+<div class="trajectory-wrap">
+  <div class="traj-header">
+    <h2>🗺️ 我的人生轨迹</h2>
+    <p>你走过的每一个节点，构成了独一无二的人生之树</p>
+  </div>
+  <div id="traj-graph"></div>
+  <div class="traj-legend">
+    <span class="legend-dot dot-visited"></span> 已访问节点 &nbsp;
+    <span class="legend-dot dot-current"></span> 当前位置
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+fetch('/game/trajectory/data')
+  .then(r => r.json())
+  .then(data => {
+    const nodes  = data.nodes;
+    const edges  = data.edges;
+    if (!nodes.length) {
+      document.getElementById('traj-graph').innerHTML =
+        '<p style="text-align:center;color:#aaa;padding:60px">还没有轨迹数据，快去开始游戏吧！</p>';
+      return;
+    }
+    // 最后一个节点标为"当前"
+    const lastId = nodes[nodes.length - 1].id;
+    const visNodes = new vis.DataSet(nodes.map((n, i) => ({
+      id:    n.id,
+      label: n.label + '\n' + (n.time ? n.time.slice(5,16) : ''),
+      color: n.id === lastId
+        ? { background:'#4ade80', border:'#16a34a' }
+        : { background:'#93c5fd', border:'#2563eb' },
+      font:  { size: 13, color: '#1e293b' },
+      shape: 'box',
+      borderWidth: 2,
+      shadow: true,
+    })));
+    const visEdges = new vis.DataSet(edges.map(e => ({
+      from:   e.from,
+      to:     e.to,
+      arrows: 'to',
+      color:  { color:'#94a3b8' },
+      smooth: { type:'curvedCW', roundness:0.2 },
+    })));
+    const container = document.getElementById('traj-graph');
+    new vis.Network(container, { nodes: visNodes, edges: visEdges }, {
+      layout:  { hierarchical: { direction:'LR', sortMethod:'directed', levelSeparation:180, nodeSpacing:100 } },
+      physics: false,
+      interaction: { dragNodes:false, zoomView:true, dragView:true },
+    });
+  });
+</script>
+{% endblock %}

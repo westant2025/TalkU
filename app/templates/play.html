@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ node.title }} · TalkU{% endblock %}
+{% block content %}
+<div class="play-wrap">
+  <!-- 角色状态栏 -->
+  <div class="char-bar">
+    <span class="char-name">{{ char.name }}</span>
+    <span class="char-attr">背景：{{ char.background }}</span>
+    <span class="char-attr">性格：{{ char.personality }}</span>
+    <span class="char-attr">天赋：{{ char.talent }}</span>
+    <a href="{{ url_for('game.trajectory') }}" class="char-trace-btn" title="查看轨迹">🗺️</a>
+  </div>
+
+  <!-- 场景内容 -->
+  <div class="scene-card {% if node.node_type == 'end' %}scene-end{% endif %}">
+    <div class="scene-header">
+      {% if node.node_type == 'end' %}
+        <span class="node-badge badge-end">终章</span>
+      {% else %}
+        <span class="node-badge badge-story">节点 #{{ node.id }}</span>
+      {% endif %}
+      <h2 class="scene-title">{{ node.title }}</h2>
+    </div>
+    <div class="scene-content">{{ node.content | replace('\n', '<br>') | safe }}</div>
+  </div>
+
+  <!-- 选项区 -->
+  <div class="options-area">
+    {% if options %}
+      <p class="options-label">你将如何选择？</p>
+      <div class="options-grid">
+        {% for opt in options %}
+        <form method="post" action="{{ url_for('game.choose', node_id=opt.id) }}">
+          <button type="submit" class="option-btn">
+            <span class="opt-arrow">→</span>
+            {{ opt.option_text or opt.title }}
+          </button>
+        </form>
+        {% endfor %}
+      </div>
+    {% elif node.node_type == 'end' %}
+      <div class="end-panel">
+        <p class="end-msg">🎉 你的人生故事在此画上了句号</p>
+        <a href="{{ url_for('game.trajectory') }}" class="btn-primary">查看完整轨迹</a>
+        <form method="post" action="{{ url_for('game.restart') }}"
+              onsubmit="return confirm('重新开始一段人生？')" style="display:inline">
+          <button class="btn-outline" type="submit">再来一次</button>
+        </form>
+      </div>
+    {% else %}
+      <p class="no-options">（此节点暂无后续，请等待管理员添加）</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

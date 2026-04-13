@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}管理后台 · TalkU{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body class="admin-body">
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="sidebar-logo">🌳 TalkU Admin</div>
+    <nav class="sidebar-nav">
+      <a href="{{ url_for('admin.dashboard') }}" class="{% if request.endpoint=='admin.dashboard' %}active{% endif %}">📊 仪表盘</a>
+      <a href="{{ url_for('admin.nodes') }}"     class="{% if 'node' in request.endpoint %}active{% endif %}">🌿 节点管理</a>
+      <a href="{{ url_for('admin.users') }}"     class="{% if 'user' in request.endpoint %}active{% endif %}">👥 用户管理</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="{{ url_for('game.hub') }}">← 返回游戏</a>
+      <a href="{{ url_for('auth.logout') }}" class="logout">退出</a>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="flash-area">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}
+          <div class="flash flash-{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+      {% endwith %}
+    </div>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

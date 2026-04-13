@@ -1,0 +1,33 @@
+{% extends "admin/base.html" %}
+{% block title %}节点管理 · TalkU Admin{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">🌿 节点管理</h1>
+  <a href="{{ url_for('admin.new_node') }}" class="btn-primary">+ 新建节点</a>
+</div>
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr><th>ID</th><th>父节点</th><th>标题</th><th>选项文字</th><th>类型</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+    {% for n in nodes %}
+    <tr>
+      <td>{{ n.id }}</td>
+      <td>{{ n.parent_id if n.parent_id else '根' }}</td>
+      <td>{{ n.title }}</td>
+      <td class="text-muted">{{ n.option_text[:30] }}{% if n.option_text|length > 30 %}…{% endif %}</td>
+      <td><span class="badge {% if n.node_type=='end' %}badge-end{% else %}badge-story{% endif %}">{{ n.node_type }}</span></td>
+      <td class="actions">
+        <a href="{{ url_for('admin.edit_node', nid=n.id) }}" class="btn-sm btn-outline">编辑</a>
+        <form method="post" action="{{ url_for('admin.delete_node', nid=n.id) }}" style="display:inline"
+              onsubmit="return confirm('确认删除节点 #{{ n.id }}？')">
+          <button class="btn-sm btn-danger">删除</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
